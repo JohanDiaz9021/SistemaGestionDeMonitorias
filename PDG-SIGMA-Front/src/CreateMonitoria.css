@@ -1,0 +1,292 @@
+.create-monitoria-page {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f5f6fa;
+}
+
+.create-monitoria-page .create-monitoria-main {
+  flex: 1;
+  margin-left: 250px;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.create-monitoria-page .title-container-create-monitoria,
+.create-monitoria-page .create-monitoria-content {
+  width: 100%;
+  max-width: none;
+}
+
+.create-monitoria-page .title-container-create-monitoria {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background: var(--azul-icesi);
+  border: 1px solid var(--azul-icesi);
+  border-left: 8px solid var(--amarillo-icesi);
+  border-radius: 0;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.create-monitoria-page .title-create-monitoria {
+  margin: 0;
+  color: var(--blanco);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.create-monitoria-page .subtitle-create-monitoria {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+}
+
+.create-monitoria-page .create-monitoria-content {
+  margin: 0;
+}
+
+.create-monitoria-page .csv-actions-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.create-monitoria-page .form-section,
+.create-monitoria-page .table-section {
+  background: var(--blanco);
+  border: 1px solid var(--gris-2);
+  border-radius: 0;
+  box-shadow: var(--shadow-sm);
+  padding: 22px;
+  width: 100%;
+}
+
+.create-monitoria-page .form-section {
+  width: 100%;
+}
+
+.create-monitoria-page .table-section {
+  overflow-x: auto;
+}
+
+.create-monitoria-page .table-section-spaced {
+  margin-top: 20px;
+}
+
+.create-monitoria-page .form-section h3,
+.create-monitoria-page .table-section h3 {
+  margin: 0 0 16px;
+  color: var(--negro);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.create-monitoria-page .form-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.create-monitoria-page .form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.create-monitoria-page .form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.create-monitoria-page .form-group label {
+  margin-bottom: 8px;
+  color: var(--gris-1);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.create-monitoria-page .form-group input,
+.create-monitoria-page .form-group select,
+.create-monitoria-page .form-group textarea {
+  width: 100%;
+  min-height: 38px;
+  border: 2px solid #b9bcc4;
+  border-radius: 0 !important;
+  padding: 8px 10px;
+  color: var(--negro);
+  background: var(--blanco);
+}
+
+.create-monitoria-page .form-group textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.create-monitoria-page .form-group input:focus,
+.create-monitoria-page .form-group select:focus,
+.create-monitoria-page .form-group textarea:focus {
+  outline: none;
+  border-color: var(--azul-icesi);
+  box-shadow: 0 0 0 2px var(--focus-ring-soft);
+}
+
+.create-monitoria-page .form-group input:disabled,
+.create-monitoria-page .form-group select:disabled {
+  background: #f1f2f5;
+  cursor: not-allowed;
+  border-color: #d2d5dc;
+}
+
+.create-monitoria-page .btn-create-monitoria {
+  min-height: 35px;
+  min-width: 220px;
+  margin-left: auto;
+  display: block;
+}
+
+.create-monitoria-page .btn-upload-csv {
+  min-height: 35px;
+}
+
+.create-monitoria-page .monitorias-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--gris-2);
+  min-width: 980px;
+}
+
+.create-monitoria-page .monitorias-table thead {
+  background-color: var(--azul-icesi);
+}
+
+.create-monitoria-page .monitorias-table thead th {
+  color: var(--blanco);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 12px 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.create-monitoria-page .monitorias-table thead th:last-child {
+  border-right: 0;
+}
+
+.create-monitoria-page .monitorias-table tbody td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--gris-2);
+  color: var(--negro);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.create-monitoria-page .monitorias-table tbody tr:nth-child(even) {
+  background: #fbfcff;
+}
+
+.create-monitoria-page .monitorias-table tbody tr:hover {
+  background: #eef1ff;
+}
+
+.create-monitoria-page .empty-monitorias-message {
+  margin: 6px 0 0;
+  text-align: center;
+  color: var(--gris-1);
+  padding: 20px 0;
+}
+
+.create-monitoria-page .btn-delete-monitoria,
+.create-monitoria-page .btn-edit-budget {
+  border: 0;
+  border-radius: 0;
+  color: var(--blanco);
+  padding: 6px 10px;
+  min-height: 32px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter var(--tr-fast);
+}
+
+.create-monitoria-page .btn-delete-monitoria {
+  background: var(--naranja-icesi);
+}
+
+.create-monitoria-page .btn-edit-budget {
+  background: var(--azul-icesi);
+}
+
+.create-monitoria-page .btn-delete-monitoria:hover,
+.create-monitoria-page .btn-edit-budget:hover {
+  filter: brightness(0.92);
+}
+
+.create-monitoria-page .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.create-monitoria-page .pagination button {
+  min-height: 34px;
+  min-width: 105px;
+}
+
+.create-monitoria-page .pagination-info {
+  color: var(--gris-1);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+@media (max-width: 1200px) {
+  .create-monitoria-page .create-monitoria-main {
+    margin-left: 0;
+    padding: 24px;
+  }
+
+  .create-monitoria-page .form-row {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .create-monitoria-page .create-monitoria-main {
+    padding: 16px;
+  }
+
+  .create-monitoria-page .title-create-monitoria {
+    font-size: 24px;
+  }
+
+  .create-monitoria-page .form-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .create-monitoria-page .form-section,
+  .create-monitoria-page .table-section {
+    padding: 16px;
+  }
+
+  .create-monitoria-page .btn-create-monitoria,
+  .create-monitoria-page .btn-upload-csv {
+    width: 100%;
+  }
+
+  .create-monitoria-page .pagination {
+    flex-wrap: wrap;
+  }
+
+  .create-monitoria-page .pagination button {
+    width: 100%;
+  }
+}

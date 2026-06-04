@@ -1,0 +1,672 @@
+/* HU-011: Plan de Actividades - Estilos */
+
+/* Usando variables CSS globales de CONVENCIONES_FRONTEND.md */
+/* Colores institucionales ya definidos en index.css */
+
+.monitoring-container {
+    display: flex;
+    min-height: 100vh;
+    background: #f5f6fa;
+}
+
+.monitoring-container .main-content {
+    flex: 1;
+    margin-left: 250px;
+    padding: var(--space-8);
+    max-width: 1400px;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.plan-actividades-content {
+    width: 100%;
+}
+
+.plan-actividades-content h1 {
+    color: var(--color-text-primary);
+    font-size: var(--fs-h1);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    font-family: var(--font-primary);
+}
+
+.title-container-plan-actividades {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-6) var(--space-7);
+    background: var(--azul-icesi);
+    border-left: 6px solid var(--amarillo-icesi);
+    margin: 0 0 var(--space-7) 0;
+}
+
+.title-container-plan-actividades h1 {
+    margin: 0;
+    color: var(--blanco);
+}
+
+.subtitle-plan-actividades {
+    margin: var(--space-1) 0 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: var(--fs-body);
+}
+
+/* Selector de Monitoría */
+.monitoring-selector {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Banner de advertencia */
+.warning-banner {
+    background: #fffbeb;
+    border-left: 4px solid var(--naranja-icesi);
+    border-radius: 0;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    box-shadow: 0 2px 8px var(--shadow-orange-xs);
+}
+
+.warning-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.warning-text {
+    color: var(--negro);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.warning-text strong {
+    display: block;
+    color: var(--naranja-icesi);
+    font-size: 1.05rem;
+    margin-bottom: 0.75rem;
+}
+
+.warning-text p {
+    margin: 0.75rem 0;
+}
+
+.warning-text ol {
+    margin: 0.5rem 0 0.75rem 1.5rem;
+    padding: 0;
+}
+
+.warning-text li {
+    margin: 0.5rem 0;
+    color: var(--negro);
+}
+
+.monitoring-selector label {
+    font-weight: 600;
+    color: var(--negro);
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.monitoring-selector select {
+    flex: 1;
+    padding: 0.75rem;
+    border: 2px solid var(--gris-2);
+    border-radius: 0;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: white;
+    cursor: pointer;
+}
+
+.monitoring-selector select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--shadow-primary-xs);
+}
+
+.monitoring-selector select:disabled {
+    background: var(--blanco);
+    cursor: not-allowed;
+    color: var(--gris-1);
+}
+
+/* Header del Plan */
+.plan-header {
+    background: var(--azul-icesi);
+    color: var(--blanco);
+    padding: var(--space-6) var(--space-7);
+    margin-bottom: var(--space-7);
+    border-left: 6px solid var(--amarillo-icesi);
+}
+
+.plan-info h2 {
+    font-size: var(--fs-h2);
+    margin-bottom: var(--space-3);
+    font-weight: 700;
+    color: var(--blanco);
+}
+
+.plan-info p {
+    margin: var(--space-1) 0;
+    font-size: var(--fs-h4);
+    color: rgba(255,255,255,0.9);
+}
+
+/* Estadísticas */
+.plan-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.stat-card {
+    background: var(--blanco);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-top: 4px solid rgba(255,255,255,0.7);
+    border-radius: 0;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.stat-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--azul-icesi);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--gris-1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-card.completed .stat-value { color: #16a34a; }
+.stat-card.pending   .stat-value { color: #d97706; }
+.stat-card.hours     .stat-value { color: var(--azul-icesi); }
+
+/* Acciones del Plan */
+.plan-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.btn-primary, .btn-secondary {
+    min-height: 35px;
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.plan-add-activity-btn {
+    background-color: var(--color-primary);
+    color: var(--blanco);
+    border: none;
+    font-weight: 700;
+}
+
+.plan-add-activity-btn:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    border: none;
+}
+
+/* Lista de Actividades */
+.activities-list {
+    background: white;
+    border-radius: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.no-activities {
+    padding: 3rem;
+    text-align: center;
+    color: var(--gris-1);
+}
+
+.no-activities p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+/* Tabla de Actividades */
+.activities-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.activities-table thead {
+    background: var(--azul-icesi);
+    color: var(--blanco);
+}
+
+.activities-table th {
+    padding: 1rem;
+    text-align: left;
+    vertical-align: middle;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.activities-table tbody tr {
+    transition: background-color 0.2s;
+}
+
+.activities-table tbody tr:hover {
+    background-color: var(--blanco);
+}
+
+.activities-table td {
+    padding: 1rem;
+    font-size: 0.95rem;
+    vertical-align: middle;
+    border: none;
+}
+
+.rubric-cell {
+    width: 170px;
+}
+
+.rubric-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.25;
+    min-height: 2.5em;
+    word-break: break-word;
+}
+
+/* Badges */
+.priority-badge, .state-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    min-width: 88px;
+}
+
+.priority-badge.priority-alta {
+    background: var(--naranja-icesi);
+    color: var(--blanco);
+}
+
+.priority-badge.priority-media {
+    background: var(--amarillo-icesi);
+    color: var(--naranja-icesi);
+}
+
+.priority-badge.priority-baja {
+    background: var(--verde-icesi);
+    color: var(--blanco);
+}
+
+.state-badge.state-pendiente {
+    background: var(--amarillo-icesi);
+    color: var(--naranja-icesi);
+}
+
+.state-badge.state-completado,
+.state-badge.state-completadot {
+    background: var(--verde-icesi);
+    color: var(--blanco);
+}
+
+.state-badge.state-completada {
+    background: var(--verde-icesi);
+    color: var(--blanco);
+}
+
+.state-badge.state-en-progreso {
+    background: var(--gris-2);
+    color: var(--azul-icesi);
+}
+
+/* Botones de acción en tabla */
+.activity-action-btn {
+    color: #3a3a3a;
+    background: transparent;
+    border: none;
+    padding: 0.25rem;
+    margin: 0 0.2rem;
+    line-height: 0;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.activity-action-btn:hover {
+    color: var(--color-primary);
+    transform: scale(1.05);
+}
+
+.activity-action-btn:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 0;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-5) var(--space-6);
+    background: var(--azul-icesi);
+    border-left: 6px solid var(--amarillo-icesi);
+    color: var(--blanco);
+    border-radius: 0;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.btn-close {
+    font-size: 2rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-close:hover {
+    transform: rotate(90deg);
+}
+
+/* Alerta de conflictos */
+.conflicts-alert {
+    background: var(--naranja-icesi);
+    border: 2px solid var(--naranja-icesi);
+    border-radius: 0;
+    padding: 1rem;
+    margin: 1.5rem;
+    color: var(--naranja-icesi);
+}
+
+.conflicts-alert strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.conflicts-alert ul {
+    margin: 0.5rem 0 0 1.5rem;
+    padding: 0;
+}
+
+.conflicts-alert li {
+    margin: 0.25rem 0;
+}
+
+/* Formulario */
+form {
+    padding: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--negro);
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 0.75rem;
+    border: 2px solid var(--gris-2);
+    border-radius: 0;
+    font-size: 1rem;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--shadow-primary-xs);
+}
+
+.form-group input:read-only {
+    background: var(--blanco);
+    cursor: not-allowed;
+}
+
+/* Acciones del modal */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-top: 2px solid var(--gris-2);
+    background: var(--blanco);
+    border-radius: 0;
+}
+
+/* Loading */
+.loading {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.2rem;
+    color: var(--gris-1);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .monitoring-container .main-content {
+        margin-left: 0;
+        padding: var(--space-6);
+    }
+}
+
+@media (max-width: 768px) {
+    .plan-actividades-content {
+        padding: 1rem;
+    }
+
+    .title-container-plan-actividades {
+        padding: var(--space-5);
+    }
+
+    .plan-header {
+        padding: 1.5rem;
+    }
+
+    .plan-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .plan-actions {
+        flex-direction: column;
+    }
+
+    .activities-table {
+        font-size: 0.875rem;
+    }
+
+    .activities-table th,
+    .activities-table td {
+        padding: 0.5rem;
+    }
+
+    .modal-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* -----------------------------------------------------------------
+   Aislamiento visual de Plan de Actividades
+   Evita que clases globales de otras pantallas (.warning-text,
+   .stat-card, .activities-list, .modal-content, etc.) lo pisen al navegar.
+------------------------------------------------------------------ */
+.plan-actividades-content .warning-text {
+    color: var(--negro);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    padding: 0;
+    background: transparent;
+    border-left: none;
+    margin: 0;
+    font-weight: 400;
+}
+
+.plan-actividades-content .warning-text strong {
+    display: block;
+    color: var(--naranja-icesi);
+    font-size: 1.05rem;
+    margin-bottom: 0.75rem;
+}
+
+.plan-actividades-content .warning-text p {
+    margin: 0.75rem 0;
+}
+
+.plan-actividades-content .warning-text ol {
+    margin: 0.5rem 0 0.75rem 1.5rem;
+    padding: 0;
+}
+
+.plan-actividades-content .warning-text li {
+    margin: 0.5rem 0;
+    color: var(--negro);
+}
+
+.plan-actividades-content .stat-card {
+    background: var(--blanco);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-top: 4px solid rgba(255,255,255,0.7);
+    border-radius: 0;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.plan-actividades-content .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.plan-actividades-content .stat-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--azul-icesi);
+}
+
+.plan-actividades-content .stat-label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--gris-1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.plan-actividades-content .activities-list {
+    background: white;
+    border-radius: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.plan-actividades-content .modal-content {
+    background: white;
+    border-radius: 0;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.plan-actividades-content .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-5) var(--space-6);
+    background: var(--azul-icesi);
+    border-left: 6px solid var(--amarillo-icesi);
+    color: var(--blanco);
+    border-radius: 0;
+}
+
+.plan-actividades-content .loading {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.2rem;
+    color: var(--gris-1);
+}
+

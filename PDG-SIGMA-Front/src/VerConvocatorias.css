@@ -1,0 +1,465 @@
+/* ===== LAYOUT ===== */
+.apply-monitor-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f5f6fa;
+    font-family: var(--font-primary);
+}
+
+.ver-convocatorias-content {
+    flex: 1;
+    margin-left: 230px;
+    padding: var(--space-8);
+    max-width: 1400px;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+.ver-conv-header {
+    margin-bottom: var(--space-7);
+    background: var(--azul-icesi);
+    border-left: 6px solid var(--amarillo-icesi);
+    padding: var(--space-6) var(--space-7);
+    border-radius: 0;
+}
+
+.ver-conv-header h1 {
+    font-size: var(--fs-h1);
+    font-weight: 700;
+    color: var(--blanco);
+    margin: 0 0 var(--space-1) 0;
+}
+
+.ver-conv-subtitle {
+    color: rgba(255,255,255,0.85);
+    font-size: var(--fs-body);
+    margin: 0;
+}
+
+/* ===== FILTROS ===== */
+.ver-conv-filters {
+    background: var(--blanco);
+    border-radius: 0;
+    border: 1px solid var(--gris-2);
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.ver-conv-filters label {
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.ver-conv-filters select {
+    padding: 0.5rem 0.9rem;
+    border: 1.5px solid var(--gris-2);
+    border-radius: 0;
+    font-size: 0.88rem;
+    font-family: var(--font-primary);
+    min-width: 200px;
+    background-color: var(--blanco);
+    color: var(--gris-1);
+    transition: border-color var(--tr-fast);
+}
+
+.ver-conv-filters select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background-color: var(--color-bg-body);
+    box-shadow: 0 0 0 3px rgba(84, 84, 233, 0.1);
+}
+
+.ver-conv-count {
+    color: var(--color-text-secondary);
+    font-size: 0.88rem;
+    margin-left: auto;
+}
+
+/* ===== GRID DE TARJETAS ===== */
+.convocatorias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 1.2rem;
+}
+
+.convocatoria-card {
+    background: var(--blanco);
+    border-radius: 0;
+    padding: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--gris-2);
+    border-left: 5px solid var(--azul-icesi);
+    transition: box-shadow var(--tr-fast);
+    display: flex;
+    flex-direction: column;
+}
+
+.convocatoria-card:hover {
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.convocatoria-card.card-applied {
+    border-left-color: var(--color-green);
+    background: #f0faf4;
+}
+
+.convocatoria-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 0.8rem 0;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--color-gray-2);
+    line-height: 1.3;
+}
+
+/* ===== INFO INTERNA DE LA TARJETA ===== */
+.convocatoria-info {
+    flex-grow: 1;
+    margin-bottom: 1rem;
+}
+
+.convocatoria-info p {
+    margin: 0.35rem 0;
+    color: var(--color-text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.convocatoria-info strong {
+    color: var(--color-text-primary);
+    font-weight: 600;
+    margin-right: 0.3rem;
+}
+
+/* ===== CHIPS informativos ===== */
+.conv-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+}
+
+.conv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 2px 10px;
+    border-radius: 0;
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.chip-horas {
+    background: #ebebfd;
+    color: var(--color-primary);
+    border: 1px solid #c0c0f7;
+}
+
+.chip-postulantes {
+    background: #f0ecfe;
+    color: var(--color-purple);
+    border: 1px solid #cbbef9;
+}
+
+.chip-semestre {
+    background: #fafbe8;
+    color: #7a7d00;
+    border: 1px solid var(--color-yellow);
+}
+
+/* ===== ACCIONES DE LA TARJETA ===== */
+.convocatoria-actions {
+    border-top: 1px solid var(--color-border);
+    padding-top: 1rem;
+    margin-top: auto;
+}
+
+.btn-postularse {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--tr-fast), transform var(--tr-fast), box-shadow var(--tr-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-postularse:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Ya postulado → Verde Icesi */
+.already-applied {
+    width: 100%;
+    padding: 0.75rem;
+    background: #eaf7f0;
+    color: var(--color-green);
+    border: 1.5px solid #b3e6cb;
+    border-radius: 0;
+    text-align: center;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: var(--blanco);
+    border-radius: 0;
+    border: 1px solid var(--gris-2);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    color: var(--gris-1);
+}
+
+.empty-state h3 {
+    font-size: 1.3rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    color: var(--color-gray-1);
+    font-size: 0.95rem;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 1rem;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.modal-content {
+    background: var(--blanco);
+    border-radius: 0;
+    padding: 0;
+    max-width: 620px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(24px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-content h2 {
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    color: var(--blanco);
+    margin: 0 0 var(--space-1) 0;
+    padding: var(--space-5) var(--space-6);
+    background: var(--azul-icesi);
+    border-left: 6px solid var(--amarillo-icesi);
+}
+
+.modal-content h3 {
+    color: var(--gris-1);
+    font-size: 1rem;
+    margin: 0 0 1.5rem 0;
+    font-weight: 400;
+}
+
+.modal-content h3,
+.modal-content form,
+.modal-content .modal-actions {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+}
+
+.modal-content h3 {
+    padding-top: var(--space-4);
+}
+
+.modal-content label {
+    display: block;
+    font-weight: 600;
+    color: var(--gris-1);
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+}
+
+.modal-content textarea {
+    width: 100%;
+    padding: 0.9rem;
+    border: 1.5px solid var(--gris-2);
+    border-radius: 0;
+    font-family: var(--font-primary);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color var(--tr-fast), box-shadow var(--tr-fast);
+    box-sizing: border-box;
+    color: var(--gris-1);
+    background: var(--blanco);
+}
+
+.modal-content textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: var(--color-bg-body);
+    box-shadow: 0 0 0 3px rgba(84, 84, 233, 0.1);
+}
+
+.char-counter {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.char-counter.valid   { color: var(--color-green);  }
+.char-counter.invalid { color: var(--color-orange);  }
+
+.modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+    padding-bottom: var(--space-6);
+}
+
+.btn-modal {
+    padding: 0.65rem 1.5rem;
+    border: none;
+    border-radius: 2px;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--tr-fast), transform var(--tr-fast);
+}
+
+/* Cancelar → Gris institucional */
+.btn-cancel {
+    background: var(--color-gray-2);
+    color: var(--color-text-primary);
+}
+
+.btn-cancel:hover {
+    background: var(--color-gray-1);
+    color: #fff;
+}
+
+/* Enviar → Verde Icesi */
+.btn-submit {
+    background: var(--color-green);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-submit:hover:not(:disabled) {
+    background: #3aaa6a;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-submit:disabled {
+    background: var(--color-gray-2);
+    color: var(--color-gray-1);
+    cursor: not-allowed;
+}
+
+/* ===== PAGINACIÓN ===== */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 1rem;
+}
+
+.pagination button {
+    padding: 0.6rem 1.4rem;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: var(--font-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background var(--tr-fast), transform var(--tr-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.pagination button:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+    transform: translateY(-1px);
+}
+
+.pagination button:disabled {
+    background: var(--color-gray-2);
+    color: var(--color-gray-1);
+    cursor: not-allowed;
+}
+
+.pagination span {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .ver-convocatorias-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .convocatorias-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ver-conv-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ver-conv-filters select {
+        min-width: 100%;
+    }
+
+    .modal-content {
+        padding: 1.5rem;
+    }
+}

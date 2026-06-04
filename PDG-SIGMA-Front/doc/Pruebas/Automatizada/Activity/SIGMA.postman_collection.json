@@ -1,0 +1,724 @@
+﻿{
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "type":  "string",
+                         "value":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net"
+                     },
+                     {
+                         "key":  "token",
+                         "type":  "string",
+                         "value":  "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                     }
+                 ],
+    "event":  [
+                  {
+                      "script":  {
+                                     "exec":  [
+                                                  ""
+                                              ],
+                                     "packages":  {
+
+                                                  },
+                                     "type":  "text/javascript"
+                                 },
+                      "listen":  "prerequest"
+                  },
+                  {
+                      "script":  {
+                                     "exec":  [
+                                                  ""
+                                              ],
+                                     "packages":  {
+
+                                                  },
+                                     "type":  "text/javascript"
+                                 },
+                      "listen":  "test"
+                  }
+              ],
+    "info":  {
+                 "_collection_link":  "https://danielaolarte-2797333.postman.co/workspace/Daniela-Olarte\u0027s-Workspace~eb753441-ac85-4180-89c3-2a0aad0fb14b/collection/43769871-e1c28328-4cc2-41f0-8e0b-cd6f1501a3a3?action=share\u0026source=collection_link\u0026creator=43769871",
+                 "name":  "SIGMA",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+                 "_postman_id":  "e1c28328-4cc2-41f0-8e0b-cd6f1501a3a3",
+                 "_exporter_id":  "43769871"
+             },
+    "item":  [
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\n  \"monitoringId\": 3,\n  \"name\": \"Actividad AutomÃ¡tica\",\n  \"finish\": \"2025-06-30T18:00:00Z\",\n  \"roleCreator\": \"P\",\n  \"roleResponsable\": \"M\",\n  \"category\": \"PostmanTest\",\n  \"description\": \"CreaciÃ³n automÃ¡tica desde Postman.\",\n  \"delivey\": \"2025-06-15T18:00:00Z\",\n  \"semester\": \"2025-5\",\n  \"professorId\": 1234567,\n  \"monitorId\": 12345678\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  {
+                                                 "host":  [
+                                                              "sigma-backend-d9dednhzhyeug2h7",
+                                                              "eastus-01",
+                                                              "azurewebsites",
+                                                              "net"
+                                                          ],
+                                                 "protocol":  "https",
+                                                 "raw":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/activity/create",
+                                                 "path":  [
+                                                              "activity",
+                                                              "create"
+                                                          ]
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/activity/create",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"Creaci\\u00f3n exitosa\", function () {",
+                                                                   "  pm.response.to.have.status(201);",
+                                                                   "  var jsonData = pm.response.json();",
+                                                                   "  pm.environment.set(\"createdActivityId\", jsonData.id);",
+                                                                   "});"
+                                                               ],
+                                                      "packages":  {
+
+                                                                   },
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\n  \"id\": 59,\n  \"monitoringId\": 15,\n  \"name\": \"Actividad Actualizada Postman\",\n  \"finish\": \"2025-06-10T18:00:00Z\",\n  \"roleCreator\": \"P\",\n  \"roleResponsable\": \"M\",\n  \"category\": \"CategoriaActualizada\",\n  \"description\": \"Actualizada desde Postman.\",\n  \"delivey\": \"2025-06-08T18:00:00Z\",\n  \"semester\": \"2025-5\",\n  \"professorId\": 1234567,\n  \"monitorId\": 12345678\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "PUT",
+                                     "url":  {
+                                                 "host":  [
+                                                              "sigma-backend-d9dednhzhyeug2h7",
+                                                              "eastus-01",
+                                                              "azurewebsites",
+                                                              "net"
+                                                          ],
+                                                 "protocol":  "https",
+                                                 "raw":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/activity/update",
+                                                 "path":  [
+                                                              "activity",
+                                                              "update"
+                                                          ]
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/activity/update",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"Actualizaci\\u00f3n exitosa\", function () {",
+                                                                   "  pm.response.to.have.status(200);",
+                                                                   "});"
+                                                               ],
+                                                      "packages":  {
+
+                                                                   },
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "protocolProfileBehavior":  {
+                                                     "disableBodyPruning":  true
+                                                 },
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "\n",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "text"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "host":  [
+                                                              "sigma-backend-d9dednhzhyeug2h7",
+                                                              "eastus-01",
+                                                              "azurewebsites",
+                                                              "net"
+                                                          ],
+                                                 "protocol":  "https",
+                                                 "raw":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/activity/47",
+                                                 "path":  [
+                                                              "activity",
+                                                              "47"
+                                                          ]
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/activity/47",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"Consulta exitosa\", function () {",
+                                                                   "  pm.response.to.have.status(200);",
+                                                                   "  pm.expect(pm.response.json().id).to.eql(parseInt(pm.environment.get(\"createdActivityId\")));",
+                                                                   "});"
+                                                               ],
+                                                      "packages":  {
+
+                                                                   },
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "url":  {
+                                                 "host":  [
+                                                              "sigma-backend-d9dednhzhyeug2h7",
+                                                              "eastus-01",
+                                                              "azurewebsites",
+                                                              "net"
+                                                          ],
+                                                 "protocol":  "https",
+                                                 "raw":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/activity/47",
+                                                 "path":  [
+                                                              "activity",
+                                                              "47"
+                                                          ]
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/activity/47",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"Eliminaci\\u00f3n exitosa\", function () {",
+                                                                   "  pm.response.to.have.status(200);",
+                                                                   "});"
+                                                               ],
+                                                      "packages":  {
+
+                                                                   },
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "protocolProfileBehavior":  {
+                                                     "disableBodyPruning":  true
+                                                 },
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "\n",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "text"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "host":  [
+                                                              "sigma-backend-d9dednhzhyeug2h7",
+                                                              "eastus-01",
+                                                              "azurewebsites",
+                                                              "net"
+                                                          ],
+                                                 "protocol":  "https",
+                                                 "raw":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/monitoring/getAllByProfessor/PROF-1",
+                                                 "path":  [
+                                                              "monitoring",
+                                                              "getAllByProfessor",
+                                                              "PROF-1"
+                                                          ]
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/monitoring/getAllByProfessor/PROF-1",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"Monitorias del profesor consultadas (Status 200)\", function () {",
+                                                                   "    pm.response.to.have.status(200);",
+                                                                   "});"
+                                                               ],
+                                                      "packages":  {
+
+                                                                   },
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "protocolProfileBehavior":  {
+                                                     "disableBodyPruning":  true
+                                                 },
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "\n",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "text"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "host":  [
+                                                              "sigma-backend-d9dednhzhyeug2h7",
+                                                              "eastus-01",
+                                                              "azurewebsites",
+                                                              "net"
+                                                          ],
+                                                 "protocol":  "https",
+                                                 "raw":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/api/activity-schedule/plan/15",
+                                                 "path":  [
+                                                              "api",
+                                                              "activity-schedule",
+                                                              "plan",
+                                                              "15"
+                                                          ]
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/api/activity-schedule/plan/15",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"Plan de actividades consultado (Status 200)\", function () {",
+                                                                   "    pm.response.to.have.status(200);",
+                                                                   "    var jsonData = pm.response.json();",
+                                                                   "    pm.expect(jsonData).to.have.property(\u0027courseName\u0027);",
+                                                                   "    pm.expect(jsonData).to.have.property(\u0027totalActivities\u0027);",
+                                                                   "});"
+                                                               ],
+                                                      "packages":  {
+
+                                                                   },
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\n    \"monitoringId\": 15,\n    \"start\": \"2025-06-01T08:00:00Z\",\n    \"finish\": \"2025-06-01T10:00:00Z\",\n    \"semester\": \"2026-1\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  {
+                                                 "host":  [
+                                                              "sigma-backend-d9dednhzhyeug2h7",
+                                                              "eastus-01",
+                                                              "azurewebsites",
+                                                              "net"
+                                                          ],
+                                                 "protocol":  "https",
+                                                 "raw":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/api/activity-schedule/validate-conflicts",
+                                                 "path":  [
+                                                              "api",
+                                                              "activity-schedule",
+                                                              "validate-conflicts"
+                                                          ]
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/api/activity-schedule/validate-conflicts",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"Validaci\\u00f3n de conflictos ejecutada (Status 200)\", function () {",
+                                                                   "    pm.response.to.have.status(200);",
+                                                                   "});"
+                                                               ],
+                                                      "packages":  {
+
+                                                                   },
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "protocolProfileBehavior":  {
+                                                     "disableBodyPruning":  true
+                                                 },
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "\n",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "text"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "host":  [
+                                                              "sigma-backend-d9dednhzhyeug2h7",
+                                                              "eastus-01",
+                                                              "azurewebsites",
+                                                              "net"
+                                                          ],
+                                                 "protocol":  "https",
+                                                 "raw":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/api/rubric/professor/PROF-1",
+                                                 "path":  [
+                                                              "api",
+                                                              "rubric",
+                                                              "professor",
+                                                              "PROF-1"
+                                                          ]
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/api/rubric/professor/PROF-1",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"R\\u00fabricas del profesor consultadas (Status 200)\", function () {",
+                                                                   "    pm.response.to.have.status(200);",
+                                                                   "});"
+                                                               ],
+                                                      "packages":  {
+
+                                                                   },
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "protocolProfileBehavior":  {
+                                                     "disableBodyPruning":  true
+                                                 },
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "\n",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "text"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "host":  [
+                                                              "sigma-backend-d9dednhzhyeug2h7",
+                                                              "eastus-01",
+                                                              "azurewebsites",
+                                                              "net"
+                                                          ],
+                                                 "protocol":  "https",
+                                                 "raw":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/monitoring/getMonitoringById/15",
+                                                 "path":  [
+                                                              "monitoring",
+                                                              "getMonitoringById",
+                                                              "15"
+                                                          ]
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/monitoring/getMonitoringById/15",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"Monitor\\u00eda consultada por ID (Status 200)\", function () {",
+                                                                   "    pm.response.to.have.status(200);",
+                                                                   "    var jsonData = pm.response.json();",
+                                                                   "    pm.expect(jsonData).to.have.property(\u0027id\u0027);",
+                                                                   "});"
+                                                               ],
+                                                      "packages":  {
+
+                                                                   },
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "protocolProfileBehavior":  {
+                                                     "disableBodyPruning":  true
+                                                 },
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "\n",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "text"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "host":  [
+                                                              "sigma-backend-d9dednhzhyeug2h7",
+                                                              "eastus-01",
+                                                              "azurewebsites",
+                                                              "net"
+                                                          ],
+                                                 "protocol":  "https",
+                                                 "raw":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/monitoring/getAllActiveByUserId/PROF-1",
+                                                 "path":  [
+                                                              "monitoring",
+                                                              "getAllActiveByUserId",
+                                                              "PROF-1"
+                                                          ]
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "https://sigma-backend-d9dednhzhyeug2h7.eastus-01.azurewebsites.net/monitoring/getAllActiveByUserId/PROF-1",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"Monitorias activas consultadas (Status 200)\", function () {",
+                                                                   "    pm.response.to.have.status(200);",
+                                                                   "});"
+                                                               ],
+                                                      "packages":  {
+
+                                                                   },
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 }
+             ],
+    "auth":  {
+                 "bearer":  [
+                                {
+                                    "key":  "token",
+                                    "type":  "string",
+                                    "value":  "Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicHJvZmVzc29yIiwic3ViIjoiMTIzNDU2NyIsImlhdCI6MTc0ODMwMjcwMiwiZXhwIjoxNzQ4Mzg5MTAyfQ.zg-NiG9vT_HCVSTk0qeQS7MwOdCLEaV5aefh7YJRFOI"
+                                }
+                            ],
+                 "type":  "bearer"
+             }
+}

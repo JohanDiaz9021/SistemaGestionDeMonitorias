@@ -1,0 +1,253 @@
+.generate-simon-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+.generate-simon-content {
+  flex: 1;
+  margin-left: 250px;
+  padding: 32px 40px;
+}
+
+.generate-simon-title {
+  margin: 0 0 20px;
+  background: var(--azul-icesi);
+  border: 1px solid var(--azul-icesi);
+  border-left: 8px solid var(--amarillo-icesi);
+  color: var(--blanco);
+  font-size: 30px;
+  font-weight: 700;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.generate-simon-content .generate-simon-title.app-page-header {
+  margin-bottom: 32px !important;
+}
+
+.simon-summary-card,
+.simon-preview-card,
+.simon-history-card,
+.simon-info-card {
+  background: var(--blanco);
+  border: 1px solid var(--gris-2);
+  border-radius: 0;
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.simon-summary-card h2,
+.simon-preview-card h2,
+.simon-history-card h2,
+.simon-info-card h3 {
+  margin: 0 0 14px;
+  color: var(--negro);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.summary-content {
+  display: grid;
+  gap: 10px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #f8f9ff;
+  border: 1px solid var(--gris-2);
+  border-radius: 0;
+}
+
+.summary-label {
+  color: var(--gris-1);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.summary-value {
+  color: var(--azul-icesi);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.semester-input {
+  width: 130px;
+  min-height: 36px;
+  border: 1px solid var(--gris-2);
+  border-radius: 0;
+  padding: 6px 8px;
+}
+
+.semester-input:focus {
+  outline: none;
+  border-color: var(--azul-icesi);
+  box-shadow: 0 0 0 2px var(--focus-ring-soft);
+}
+
+.summary-status {
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+}
+
+.status-ready {
+  color: #1f5f3a;
+  background: #dff3e8;
+  border: 1px solid #b5e5c9;
+}
+
+.status-not-ready {
+  color: #8f411f;
+  background: #ffe8df;
+  border: 1px solid #ffd0bf;
+}
+
+.simon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.btn-generate-simon,
+.btn-toggle-history {
+  min-height: 35px;
+}
+
+.btn-generate-simon {
+  flex: 1 1 260px;
+}
+
+.preview-table-container,
+.history-table-container {
+  overflow-x: auto;
+  border: 1px solid var(--gris-2);
+}
+
+.preview-table,
+.history-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+}
+
+.preview-table thead,
+.history-table thead {
+  background: var(--azul-icesi);
+}
+
+.preview-table th,
+.history-table th {
+  color: var(--blanco);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 12px 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.preview-table th:last-child,
+.history-table th:last-child {
+  border-right: 0;
+}
+
+.preview-table td,
+.history-table td {
+  color: var(--negro);
+  font-size: 13px;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--gris-2);
+}
+
+.preview-table tbody tr:nth-child(even),
+.history-table tbody tr:nth-child(even) {
+  background: #fbfcff;
+}
+
+.preview-table tbody tr:hover,
+.history-table tbody tr:hover {
+  background: #eef1ff;
+}
+
+.more-records,
+.no-history {
+  margin: 10px 0 0;
+  color: var(--gris-1);
+  text-align: center;
+}
+
+.file-name {
+  color: var(--azul-icesi);
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+.simon-info-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.simon-info-card li {
+  margin: 8px 0;
+  color: var(--negro);
+  line-height: 1.45;
+}
+
+.generate-simon-content .loading-spinner-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+}
+
+@media (max-width: 1200px) {
+  .generate-simon-content {
+    margin-left: 0;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .generate-simon-content {
+    padding: 16px;
+  }
+
+  .generate-simon-title {
+    font-size: 24px;
+    padding: 16px;
+  }
+
+  .generate-simon-content .generate-simon-title.app-page-header {
+    margin-bottom: 24px !important;
+  }
+
+  .summary-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .semester-input {
+    width: 100%;
+  }
+
+  .simon-actions {
+    flex-direction: column;
+  }
+
+  .btn-generate-simon,
+  .btn-toggle-history {
+    width: 100%;
+  }
+}

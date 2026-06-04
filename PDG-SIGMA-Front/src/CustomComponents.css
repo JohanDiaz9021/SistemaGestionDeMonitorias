@@ -1,0 +1,160 @@
+/* Contenedor fijo en la esquina superior derecha */
+.notification-container {
+    position: fixed;
+    top: 12px;
+    right: 18px;
+    z-index: 1000;
+}
+
+.bell-wrapper {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-primary) 100%);
+    position: relative;
+    box-shadow: 0 4px 10px var(--shadow-primary-md);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.bell-wrapper:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 14px var(--shadow-primary-xl);
+}
+
+.bell-icon {
+        stroke: var(--blanco);
+        animation: bell-pulse 4s infinite;
+}
+
+@keyframes bell-pulse {
+    0%, 92%, 100% { transform: rotate(0deg); }
+    94% { transform: rotate(12deg); }
+    96% { transform: rotate(-10deg); }
+    98% { transform: rotate(6deg); }
+}
+
+/* Badge contador */
+.notification-badge {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        background: var(--naranja-icesi);
+        color: var(--blanco);
+        font-size: 10px;
+        font-weight: bold;
+        padding: 3px 6px;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        animation: badge-pop .4s ease;
+}
+
+@keyframes badge-pop {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+.custom-card {
+        background: var(--blanco);
+        border: 1px solid var(--gris-2);
+        border-radius: 14px;
+        box-shadow: 0 8px 26px -4px rgba(0,0,0,0.15), 0 4px 12px -2px var(--shadow-primary-sm);
+        padding: 14px 16px 10px 16px;
+        width: 360px;
+        position: absolute;
+        top: 54px;
+        right: 0;
+        z-index: 1001;
+        backdrop-filter: blur(6px);
+        animation: dropdown-fade .25s ease;
+}
+
+@media (max-width: 600px) {
+    .custom-card { width: 92vw; right: 50%; transform: translateX(50%); }
+}
+
+@keyframes dropdown-fade {
+    0% { opacity: 0; transform: translateY(-6px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.card-title {
+    font-size: 15px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
+    -webkit-background-clip: text;
+    background-clip: text; /* estándar para navegadores modernos */
+    color: transparent;
+    position: relative;
+}
+.card-title:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary), transparent);
+    border-radius: 2px;
+}
+
+.notification-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.notification-item {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gris-2);
+}
+
+.notification-box {
+    background: linear-gradient(120deg,var(--gris-2) 0%, var(--blanco) 85%);
+    border-left: 5px solid var(--color-primary);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    box-shadow: 0 3px 10px -2px rgba(0,0,0,0.12);
+    position: relative;
+    transition: transform .18s ease, box-shadow .18s ease;
+    cursor: pointer;
+}
+
+.notification-box:hover {
+    transform: translateX(3px);
+    box-shadow: 0 6px 16px -3px rgba(0,0,0,0.18);
+}
+
+.notification-date {
+        font-size: 10.5px;
+        color: var(--gris-1);
+        text-align: right;
+        display: block;
+        margin-top: 6px;
+        font-style: italic;
+        letter-spacing: .3px;
+}
+
+/* Scroll estilizado si la lista crece */
+.notification-list {
+    max-height: 340px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) var(--gris-2);
+}
+.notification-list::-webkit-scrollbar { width: 6px; }
+.notification-list::-webkit-scrollbar-track { background: var(--gris-2); border-radius: 10px; }
+.notification-list::-webkit-scrollbar-thumb { background: var(--color-primary); border-radius: 10px; }
+.notification-list::-webkit-scrollbar-thumb:hover { background: var(--azul-icesi); }
+
+
+
+

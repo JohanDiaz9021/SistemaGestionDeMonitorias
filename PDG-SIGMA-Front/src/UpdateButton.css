@@ -1,0 +1,59 @@
+.update-button-container {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+  
+  .update-button {
+      min-width: 120px;
+      min-height: 35px;
+    }
+  
+  .update-options {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background: white;
+    border: 1px solid var(--gris-2);
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    min-width: 250px;
+    padding: 15px;
+  }
+  
+  .checkbox-container,
+  .radio-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  
+  .checkbox-container input {
+    cursor: pointer;
+  }
+  
+  .checkbox-container input:disabled {
+    cursor: not-allowed;
+  }
+  
+  .radio-container label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  
+  .submit-button {
+    width: 100%;
+    min-height: 35px;
+  }
+
+  .update-button:focus-visible,
+  .submit-button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--focus-ring-soft);
+  }
+  

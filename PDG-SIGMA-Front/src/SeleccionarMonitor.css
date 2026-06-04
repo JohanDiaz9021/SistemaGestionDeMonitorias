@@ -1,0 +1,395 @@
+.seleccionar-monitor-container {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--blanco) 0%, var(--gris-2) 100%);
+}
+
+.main-content-seleccionar {
+    flex: 1;
+    padding: 2rem;
+    margin-left: 250px;
+}
+
+/* Header */
+.header-seleccionar {
+    margin-bottom: 2rem;
+}
+
+.btn-back {
+    min-height: 35px;
+    transition: all 0.3s;
+    margin-bottom: 1rem;
+}
+
+.btn-back:hover {
+    transform: translateX(-5px);
+}
+
+.title-container-seleccionar {
+    text-align: center;
+}
+
+.title-seleccionar {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--negro);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle-seleccionar {
+    font-size: 1.2rem;
+    color: var(--gris-1);
+    font-weight: 500;
+}
+
+/* Info de convocatoria */
+.convocatoria-info {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.info-label {
+    font-size: 0.85rem;
+    color: var(--gris-1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--negro);
+}
+
+/* Sección de postulantes */
+.postulantes-section h3 {
+    font-size: 1.5rem;
+    color: var(--negro);
+    margin-bottom: 1rem;
+}
+
+.no-postulantes {
+    background: white;
+    padding: 4rem 2rem;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--gris-1);
+}
+
+.no-postulantes p {
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+}
+
+/* Tabla */
+.table-container-seleccionar {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.postulantes-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.postulantes-table thead {
+    background: linear-gradient(135deg, var(--azul-icesi) 0%, var(--morado-icesi) 100%);
+    color: white;
+}
+
+.postulantes-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.postulantes-table tbody tr {
+    border-bottom: 1px solid var(--gris-2);
+    transition: all 0.3s;
+}
+
+.postulantes-table tbody tr:hover {
+    background: var(--blanco);
+}
+
+.postulantes-table tbody tr.row-selected {
+    background: var(--verde-icesi);
+}
+
+.postulantes-table td {
+    padding: 1rem;
+    font-size: 0.95rem;
+    color: var(--negro);
+}
+
+.motivation-preview {
+    max-width: 300px;
+    font-size: 0.9rem;
+    color: var(--gris-1);
+    line-height: 1.4;
+}
+
+/* Botones */
+.btn-select-monitor {
+    min-height: 35px;
+    transition: all 0.3s;
+}
+
+.btn-select-monitor:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Paginación */
+.pagination-seleccionar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.pagination-seleccionar button {
+    padding: 0.6rem 1.2rem;
+    background: white;
+    border: 2px solid var(--azul-icesi);
+    color: var(--azul-icesi);
+    border-radius: 2px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.pagination-seleccionar button:hover:not(:disabled) {
+    background: var(--azul-icesi);
+    color: white;
+}
+
+.pagination-seleccionar button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.pagination-seleccionar span {
+    font-weight: 600;
+    color: var(--negro);
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content-seleccionar {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 700px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--gris-2);
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: var(--negro);
+    font-size: 1.5rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--gris-1);
+    cursor: pointer;
+    transition: color 0.3s;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    color: var(--naranja-icesi);
+}
+
+.modal-body {
+    margin-bottom: 1.5rem;
+}
+
+.postulante-details {
+    background: var(--blanco);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.postulante-details p {
+    margin: 0.5rem 0;
+    color: var(--negro);
+}
+
+.motivation-section {
+    margin: 1.5rem 0;
+}
+
+.motivation-section label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--negro);
+}
+
+.motivation-full {
+    background: var(--blanco);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--azul-icesi);
+    line-height: 1.6;
+    color: var(--gris-1);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.form-group {
+    margin: 1.5rem 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--negro);
+}
+
+.textarea-notes {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid var(--gris-2);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+.textarea-notes:focus {
+    outline: none;
+    border-color: var(--azul-icesi);
+}
+
+.warning-box {
+    background: var(--amarillo-icesi);
+    border-left: 4px solid var(--amarillo-icesi);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1.5rem;
+}
+
+.warning-box strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--amarillo-icesi);
+}
+
+.warning-box p {
+    margin: 0.5rem 0;
+    color: var(--amarillo-icesi);
+}
+
+.warning-box ul {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+    color: var(--amarillo-icesi);
+}
+
+.warning-box li {
+    margin: 0.3rem 0;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gris-2);
+}
+
+.btn-cancel {
+    min-height: 35px;
+    transition: all 0.3s;
+}
+
+.btn-confirm-select {
+    min-height: 35px;
+    transition: all 0.3s;
+}
+
+.btn-confirm-select:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-content-seleccionar {
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    .convocatoria-info {
+        grid-template-columns: 1fr;
+    }
+
+    .postulantes-table {
+        font-size: 0.85rem;
+    }
+
+    .postulantes-table th,
+    .postulantes-table td {
+        padding: 0.6rem;
+    }
+
+    .modal-content-seleccionar {
+        width: 95%;
+        padding: 1rem;
+    }
+}
+
